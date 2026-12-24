@@ -1,0 +1,24 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2023"],
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "isolatedModules": true,
+    "verbatimModuleSyntax": true,
+    "moduleDetection": "force",
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "noEmit": true,
+    "allowJs": true,
+    "checkJs": false,
+    "types": ["node"]
+  },
+  "include": ["vite.config.ts", "capacitor.config.ts", "scripts/**/*.mjs", "scripts/**/*.ts"],
+  // Imports app code that touches `window`, so it is typechecked by
+  // tsconfig.json, which has the DOM lib. Run with vite-node either way.
+  "exclude": ["scripts/make-complete-save.ts"]
+}

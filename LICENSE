@@ -1,0 +1,21 @@
+Copyright (c) 2026 Artem Snigur. All rights reserved.
+
+This covers the work done for this port: the source code, tests, scripts and
+documentation in this repository.
+
+You may read it, and you may download, build and run it for personal,
+non-commercial use. Any other use, including publishing changed versions or
+selling it, needs written permission from the copyright holder.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND. THE AUTHOR IS
+NOT LIABLE FOR ANY CLAIM OR DAMAGE ARISING FROM ITS USE.
+
+NOT COVERED
+
+The original Flash game "Circular Tank" belongs to its own rights holders. That
+includes the images, vector shapes, sounds, music and the JG font in src/assets/, the
+game's texts, and the parts of the port that are derived from the original. This
+file claims no rights over that material and grants none.
+
+The Arimo font is under the SIL Open Font License (src/assets/fonts/Arimo-OFL.txt).
+Third-party libraries are used under their own licences.

@@ -1,0 +1,44 @@
+/*
+ * @font-face for the two fonts of the game.
+ *
+ * SWFMainFont is the display face extracted from the SWF. SWFMainFont2 was
+ * Arial in the original; the port ships Arimo instead, a free font with the
+ * same letter widths, so lines break where they did. Its line height differs,
+ * hence the override values: they are the ones of the original font file.
+ *
+ * Family names are namespaced so they cannot collide with an installed font.
+ *
+ * font-display: block — we deliberately want no flash of fallback text. Boot
+ * blocks on document.fonts before the first Phaser Text is drawn, because
+ * Phaser rasterises text to a texture and would otherwise cache the fallback.
+ *
+ * NOTE: these are plain TTFs (479 KB + 201 KB). WOFF2 would typically be 60-75%
+ * smaller.
+ */
+
+@font-face {
+  font-family: 'SWFMainFont';
+  src: url('../assets/fonts/50_Main_font_JG.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+}
+
+@font-face {
+  font-family: 'SWFMainFont2';
+  src: url('../assets/fonts/Arimo-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  ascent-override: 100.6%;
+  descent-override: 32.5%;
+  line-gap-override: 16.6%;
+  font-display: block;
+}
+
+:root {
+  /* Display face: titles, headings, numeric HUD readouts. */
+  --font-display: 'SWFMainFont', 'Trebuchet MS', system-ui, sans-serif;
+  /* Body face: paragraphs, hints, anything that needs full glyph coverage.
+     SWFMainFont has only 581 glyphs, so it cannot render arbitrary text. */
+  --font-body: 'SWFMainFont2', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}

@@ -1,0 +1,49 @@
+# The Windows desktop build.
+#
+# Kept in its own file rather than a "build" key in package.json so that
+# package.json stays a scripts-and-dependencies manifest — this config is
+# already long enough to bury those.
+appId: com.circulartank.game
+productName: Circular Tank
+copyright: Copyright (c) 2026 Artem Snigur. Port of the original Flash game
+
+directories:
+  # Vite must not watch this folder: on Windows a watcher holds a handle to it
+  # and electron-builder's rename then fails. `vite.config.ts` ignores it.
+  output: release
+  buildResources: electron
+
+# What goes inside the app bundle: the built game and the shell, nothing else.
+files:
+  - dist/**/*
+  - electron/**/*
+  - package.json
+
+win:
+  icon: electron/icon.ico
+  target:
+    # Two artefacts, because they answer different questions:
+    #   nsis     — a normal installer, Start-menu entry, uninstaller
+    #   portable — one .exe that runs from anywhere, nothing written to
+    #              Program Files, which is what you want for handing a build
+    #              to someone to try
+    - target: nsis
+      arch: [x64]
+    - target: portable
+      arch: [x64]
+
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: Circular Tank
+
+portable:
+  artifactName: CircularTank-${version}-portable.exe
+
+# Electron ships its own Chromium, so the build is reproducible without any
+# machine-specific SDK. It is *not* code-signed: an unsigned binary raises
+# Windows SmartScreen on first run for anyone but the person who built it.
+# Signing needs a certificate, which is a purchasing decision rather than a
+# build one — see `docs/PACKAGING.md`.

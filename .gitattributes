@@ -1,0 +1,12 @@
+# The generators in scripts/ write LF and `npm run data:check` compares their
+# output byte for byte, so files keep LF on every platform.
+* text=auto eol=lf
+
+# Extracted assets stay exactly as exported.
+src/assets/shapes/** -text
+*.mp3 binary
+*.png binary
+*.jpg binary
+*.webp binary
+*.ttf binary
+*.ico binary
